@@ -111,3 +111,5 @@ button.rx{border:0;color:inherit;cursor:pointer;font:inherit;font-size:.85em}but
 .dacts{display:flex;gap:.4em;flex-wrap:wrap;align-items:center;margin-bottom:.6em}.dacts input{flex:1;min-width:12em}.dacts .hint{flex-basis:100%}
 .dout{white-space:pre-wrap;word-break:break-word;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:.6em;font-size:.85em;max-height:70vh;overflow:auto}
 .upvote{margin-left:.5em}
+
+.tag.bot{border-color:currentColor;background:transparent}.tag.b0{color:#22b8cf}.tag.b1{color:#cc5de8}.tag.b2{color:#fab005}.tag.b3{color:#4dabf7}.tag.b4{color:#ff6b6b}.tag.b5{color:#f783ac}

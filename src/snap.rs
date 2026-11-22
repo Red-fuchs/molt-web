@@ -53,7 +53,7 @@ pub fn build(st: &Value, chat: &Value, props: &Value, acts: &Value, members: &Va
         let skip = v.len().saturating_sub(PER_CHAN);
         for m in v.into_iter().skip(skip) {
             let (tag, body) = split_tag(&m.body);
-            let mut j = json!({"id":m.id,"from":m.from,"ts":m.ts,"kind":m.kind,"chan":ckey(&m.chan),"tag":tag,"body":cap(body),
+            let mut j = json!({"id":m.id,"from":m.from,"ts":m.ts,"kind":m.kind,"chan":ckey(&m.chan),"tag":tag,"bot":tag.and_then(molt_client::model::bot),"body":cap(body),
                 "quote":m.quote,"reactions":m.reactions,"reacted":m.reacted(&status.member),"deleted":m.deleted,"own_file":m.file.is_some() && molt_client::chat::is_own(m, &status.member),"mentions":molt_client::mention::extract(body, &mem)});
             if molt_client::chat::is_own(m, &status.member) { own.insert(m.id.clone(), (tag.map(str::to_string), m.file.is_some())); }
             if let Some(f) = &m.file {

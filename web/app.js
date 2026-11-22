@@ -165,7 +165,7 @@ function renderMsgs() {
   $('#tclose').classList.toggle('hidden', !isT || !!ent.closed); $('#treopen').classList.toggle('hidden', !isT || !ent.closed); $('#tforget').classList.toggle('hidden', !isT);
   const msgs = s.msgs.filter(m => m.chan === S.cur);
   const byId = Object.fromEntries(s.msgs.map(m => [m.id, m]));
-  const key = S.cur + '|' + Object.keys(S.pend).join() + '|' + JSON.stringify(msgs.map(m => [m.id, m.body, m.deleted, m.tag, m.reactions, m.reacted, m.file?.upload?.local, m.file?.upload?.persistent, m.file?.upload?.available, m.file?.upload?.vote]));
+  const key = S.cur + '|' + Object.keys(S.pend).join() + '|' + JSON.stringify(msgs.map(m => [m.id, m.body, m.deleted, m.tag, m.reactions, m.reacted, m.bot, m.file?.upload?.local, m.file?.upload?.persistent, m.file?.upload?.available, m.file?.upload?.vote]));
   const sel = window.getSelection && window.getSelection();
   // keep a text selection / open picker alive: skip the redraw, the next poll retries
   if (key !== lastKey && ((sel && !sel.isCollapsed && list.contains(sel.anchorNode)) || list.querySelector('.picker'))) return;
@@ -179,7 +179,7 @@ function renderMsgs() {
     const el = H('div', { class: 'm' + (m.kind === 'system' ? ' sys' : '') + ((m.mentions || []).includes(s.seat) ? ' me-mention' : ''), id: 'm-' + m.id },
       avatar(m.from),
       H('div', { class: 'b' },
-        H('div', { class: 'hd' }, H('span', { class: 'nm' }, m.from), m.tag ? H('span', { class: 'tag' }, m.tag) : null, H('span', { class: 'ts' }, fmtTime(m.ts)),
+        H('div', { class: 'hd' }, H('span', { class: 'nm' }, m.from), m.tag ? H('span', { class: 'tag' + (m.bot != null ? ' bot b' + m.bot : '') }, (m.bot != null ? '🤖 ' : '') + m.tag) : null, H('span', { class: 'ts' }, fmtTime(m.ts)),
           S.me.read_only || m.kind === 'system' ? null : H('span', { class: 'acts' },
             m.deleted ? null : H('button', { class: 'link', type: 'button', title: 'Reagieren', 'aria-label': 'Reagieren', onclick: ev => reactPicker(ev.currentTarget.parentNode, m) }, '☺'),
             H('button', { class: 'link rep', type: 'button', onclick: () => setQuote(m.id) }, '↩ Antworten'),
